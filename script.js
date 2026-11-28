@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const feat = document.getElementById("homeFeat");
     if (feat && typeof PROJECTS !== "undefined") {
       feat.innerHTML = [4, 5, 3].map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean).map((p) => `
-        <a class="feat" data-r href="proyek.html"><img src="${p.imgs[0]}" alt="${p.title}" loading="lazy" /><span>${p.title}<small>${p.loc} &bull; ${p.catLabel}</small></span></a>`).join("");
+        <a class="feat" data-r href="proyek.html?cat=${p.cat}"><img src="${p.imgs[0]}" alt="${p.title}" loading="lazy" /><span>${p.title}<small>${p.loc} &bull; ${p.catLabel}</small></span></a>`).join("");
       watchReveal();
     }
   }
@@ -376,6 +376,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     drawProjects();
+    if (params.get("cat") && params.get("cat") !== "all") {
+      const grid = document.getElementById("proyekGrid");
+      if (grid) setTimeout(() => grid.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    }
 
     if (lookbookGrid && typeof LOOKBOOKS !== "undefined") {
       lookbookGrid.innerHTML = LOOKBOOKS.map(
